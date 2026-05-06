@@ -3,9 +3,13 @@
  * Tạo dữ liệu mẫu: 2 học sinh, 1 lớp, 2 đề thi với 3 loại câu hỏi
  */
 
-const SUPABASE_URL = "https://lpcgosokbbsfmvxquoxn.supabase.co";
-const SERVICE_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxwY2dvc29rYmJzZm12eHF1b3huIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODAzNzQ0MywiZXhwIjoyMDkzNjEzNDQzfQ.MhsboACTsxW_QsDpUHebLBBheiy4FUS3gT3sRR4js9k";
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!SUPABASE_URL || !SERVICE_KEY) {
+  console.error("Missing env vars: NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
+  process.exit(1);
+}
 
 const headers = {
   "Content-Type": "application/json",
