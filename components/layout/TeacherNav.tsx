@@ -10,6 +10,7 @@ const NAV = [
   { href: "/teacher/exams", label: "Đề thi" },
   { href: "/teacher/classes", label: "Lớp học" },
   { href: "/teacher/sessions", label: "Bài kiểm tra" },
+  { href: "/teacher/accounts", label: "Tài khoản" },
 ];
 
 export default function TeacherNav({ userName }: { userName: string }) {

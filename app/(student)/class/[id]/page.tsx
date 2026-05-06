@@ -83,11 +83,13 @@ export default async function StudentClassPage({ params }: { params: Promise<{ i
             {cls.description && <p className="text-[14px] text-[#6e6e6e] mt-1">{cls.description}</p>}
             <p className="text-[13px] text-[#6e6e6e] mt-2">Giáo viên: <span className="font-[500] text-[#1c1c1c]">{teacher?.name ?? "—"}</span></p>
           </div>
-          <Badge
-            variant={enrollment.status === "approved" ? "success" : "default"}
-            className={enrollment.status === "pending" ? "bg-[#fff8e6] text-[#b38000] border-[#ffe082]" : ""}>
-            {enrollment.status === "pending" ? "Chờ duyệt" : "Thành viên"}
-          </Badge>
+          {enrollment.status === "pending" ? (
+            <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-[#fff8e6] text-[#b38000] border border-[#ffe082]">
+              Chờ duyệt
+            </span>
+          ) : (
+            <Badge variant="success">Thành viên</Badge>
+          )}
         </div>
       </div>
 
