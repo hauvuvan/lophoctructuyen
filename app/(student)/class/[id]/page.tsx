@@ -161,7 +161,7 @@ export default async function StudentClassPage({ params }: { params: Promise<{ i
                             </Link>
                           </div>
                         ) : open ? (
-                          <Link href={`/exam/${exam.id}`}
+                          <Link href={`/exam/${exam.id}?session=${session.id}`}
                             className="inline-flex items-center justify-center bg-[#1c1c1c] text-white text-[13px] font-[600] rounded-full px-5 py-2 hover:bg-black transition-colors">
                             Làm bài
                           </Link>

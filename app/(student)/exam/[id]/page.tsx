@@ -2,8 +2,15 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import ExamClient from "./ExamClient";
 
-export default async function ExamPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ExamPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ session?: string }>;
+}) {
   const { id } = await params;
+  const { session: sessionId } = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -39,6 +46,7 @@ export default async function ExamPage({ params }: { params: Promise<{ id: strin
       pdfFileId={exam.pdf_file_id}
       timeLimitMinutes={exam.time_limit_minutes}
       questions={questions}
+      sessionId={sessionId ?? null}
     />
   );
 }

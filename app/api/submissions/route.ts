@@ -9,10 +9,11 @@ export async function POST(req: Request) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const body = await req.json();
-  const { examId, answers, timeSpentSeconds } = body as {
+  const { examId, answers, timeSpentSeconds, sessionId } = body as {
     examId: string;
     answers: { questionId: string; answer: string | null }[];
     timeSpentSeconds: number;
+    sessionId?: string | null;
   };
 
   // Lấy đề thi + câu hỏi với đáp án
@@ -55,7 +56,13 @@ export async function POST(req: Request) {
   // Tạo submission
   const { data: submission, error: subErr } = await supabase
     .from("submissions")
-    .insert({ exam_id: examId, student_id: user.id, score, time_spent_seconds: timeSpentSeconds })
+    .insert({
+      exam_id: examId,
+      student_id: user.id,
+      score,
+      time_spent_seconds: timeSpentSeconds,
+      ...(sessionId ? { quiz_session_id: sessionId } : {}),
+    })
     .select("id")
     .single();
 

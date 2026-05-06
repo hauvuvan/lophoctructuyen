@@ -25,10 +25,11 @@ interface ExamClientProps {
   pdfFileId: string;
   timeLimitMinutes: number;
   questions: ClientQuestion[];
+  sessionId: string | null;
 }
 
 export default function ExamClient({
-  examId, title, subject, pdfFileId, timeLimitMinutes, questions,
+  examId, title, subject, pdfFileId, timeLimitMinutes, questions, sessionId,
 }: ExamClientProps) {
   const router = useRouter();
   const [answers, setAnswers] = useState<Record<string, string | null>>(
@@ -56,7 +57,7 @@ export default function ExamClient({
       const res = await fetch("/api/submissions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ examId, answers: payload, timeSpentSeconds: timeSpent }),
+        body: JSON.stringify({ examId, answers: payload, timeSpentSeconds: timeSpent, sessionId }),
       });
       const data = await res.json();
       if (res.ok || res.status === 409) {
