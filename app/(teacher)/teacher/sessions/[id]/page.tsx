@@ -114,6 +114,40 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
         ))}
       </div>
 
+      {/* Phân phối điểm */}
+      {submissions && submissions.length > 0 && (() => {
+        const bands = [
+          { label: "9 – 10", min: 9, max: 10, color: "bg-[#2e7d32]" },
+          { label: "7 – 8.9", min: 7, max: 9, color: "bg-[#558b2f]" },
+          { label: "5 – 6.9", min: 5, max: 7, color: "bg-[#f9a825]" },
+          { label: "< 5", min: 0, max: 5, color: "bg-[#c62828]" },
+        ];
+        const total = submissions.length;
+        const counts = bands.map(b => ({
+          ...b,
+          count: submissions.filter(s => (s.score ?? 0) >= b.min && (b.max === 10 ? (s.score ?? 0) <= 10 : (s.score ?? 0) < b.max)).length,
+        }));
+        return (
+          <div className="bg-white border border-[#ecebe8] rounded-[16px] p-5 mb-6">
+            <h3 className="text-[13px] font-[600] text-[#1c1c1c] mb-4">Phân phối điểm</h3>
+            <div className="flex flex-col gap-2.5">
+              {counts.map(b => (
+                <div key={b.label} className="flex items-center gap-3">
+                  <span className="text-[12px] text-[#6e6e6e] w-14 shrink-0">{b.label}</span>
+                  <div className="flex-1 bg-[#f1f1f1] rounded-full h-2 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${b.color} transition-all`}
+                      style={{ width: total > 0 ? `${(b.count / total) * 100}%` : "0%" }}
+                    />
+                  </div>
+                  <span className="text-[12px] font-[600] text-[#1c1c1c] w-6 text-right shrink-0">{b.count}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Submissions table */}
       <div className="border border-[#ecebe8] rounded-[16px] overflow-hidden bg-white">
         <div className="px-5 py-3 border-b border-[#ecebe8] flex items-center justify-between">
@@ -132,7 +166,7 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
             <table className="w-full text-[13px]">
               <thead>
                 <tr className="border-b border-[#ecebe8]">
-                  {["Học sinh", "Điểm", "Thời gian làm", "Nộp lúc"].map((h) => (
+                  {["Học sinh", "Điểm", "Thời gian làm", "Nộp lúc", ""].map((h) => (
                     <th key={h} className="text-left py-2.5 px-5 text-[11px] font-[600] text-[#6e6e6e] uppercase tracking-wider whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
@@ -158,6 +192,12 @@ export default async function SessionDetailPage({ params }: { params: Promise<{ 
                         {String(timeM).padStart(2, "0")}:{String(timeS).padStart(2, "0")}
                       </td>
                       <td className="py-3 px-5 text-[#6e6e6e] whitespace-nowrap">{date}</td>
+                      <td className="py-3 px-5">
+                        <Link href={`/results/${sub.id}`}
+                          className="text-[13px] font-[600] text-[#ff4000] hover:underline whitespace-nowrap">
+                          Xem chi tiết
+                        </Link>
+                      </td>
                     </tr>
                   );
                 })}

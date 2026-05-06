@@ -5,11 +5,16 @@ export default async function TeacherDashboard() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const [{ count: examCount }, { count: sessionCount }, { data: submissions }] = await Promise.all([
+  const [{ count: examCount }, { count: sessionCount }, { data: myExams }] = await Promise.all([
     supabase.from("exams").select("*", { count: "exact", head: true }).eq("teacher_id", user!.id),
     supabase.from("quiz_sessions").select("*", { count: "exact", head: true }).eq("teacher_id", user!.id),
-    supabase.from("submissions").select("score"),
+    supabase.from("exams").select("id").eq("teacher_id", user!.id),
   ]);
+
+  const examIds = myExams?.map((e) => e.id) ?? [];
+  const { data: submissions } = examIds.length > 0
+    ? await supabase.from("submissions").select("score").in("exam_id", examIds)
+    : { data: [] };
 
   const avgScore = submissions && submissions.length > 0
     ? (submissions.reduce((a, s) => a + (s.score ?? 0), 0) / submissions.length).toFixed(2)
