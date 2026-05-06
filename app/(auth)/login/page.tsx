@@ -36,7 +36,7 @@ export default function LoginPage() {
             style={{ fontFamily: "var(--font-bricolage)", letterSpacing: "-0.02em" }}>
             Đăng nhập
           </h1>
-          <p className="text-[14px] text-[#6e6e6e]">Hệ thống Lớp học số</p>
+          <p className="text-[14px] text-[#6e6e6e]">Lớp học của thầy X</p>
         </div>
 
         <div className="bg-white rounded-[30px] p-8" style={{ boxShadow: "var(--shadow-card)" }}>
