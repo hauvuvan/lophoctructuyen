@@ -1,0 +1,58 @@
+[
+  {
+    "id": "exam-001",
+    "title": "Khảo sát Chất lượng Chương trình Thống kê",
+    "subject": "Thống kê",
+    "pdfFileId": "1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms",
+    "questionCount": 22,
+    "timeLimitMinutes": 90,
+    "answerKey": [
+      "B",
+      "A",
+      "C",
+      "D",
+      "A",
+      "B",
+      "C",
+      "A",
+      "D",
+      "B",
+      "C",
+      "A",
+      "B",
+      "D",
+      "A",
+      "C",
+      "B",
+      "D",
+      "A",
+      "C",
+      "B",
+      "A"
+    ],
+    "createdAt": "2025-05-01T07:00:00.000Z",
+    "isActive": true
+  },
+  {
+    "id": "4891763a-0de6-4ed9-af3f-5e51c140be22",
+    "title": "đđề demo",
+    "subject": "",
+    "pdfFileId": "1Y3WXLUwBVCt0L0jjPg444gqcqFBB2Rl_",
+    "questionCount": 10,
+    "timeLimitMinutes": 60,
+    "answerKey": [
+      "D",
+      "B",
+      "D",
+      "C",
+      "C",
+      "A",
+      "A",
+      "C",
+      "C",
+      "A"
+    ],
+    "createdAt": "2026-05-06T02:30:16.014Z",
+    "isActive": true
+  }
+]
